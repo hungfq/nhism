@@ -343,6 +343,68 @@
     return a;
   }
 
+  /* ---------- 6b. Quà 20/10 (bó hoa nở ra lời chúc) ---------- */
+  function initDay2010() {
+    var sec = $('#day2010');
+    if (!sec) return;
+
+    var cfg = (raw.day2010 && typeof raw.day2010 === 'object') ? raw.day2010 : null;
+    var wishes = (cfg && Array.isArray(cfg.wish)) ? cfg.wish.filter(Boolean) : [];
+    if (!wishes.length) { removeSection('day2010'); return; }
+
+    var titleEl = $('#day2010Title');
+    var subEl = $('#day2010Sub');
+    if (titleEl && cfg.title) titleEl.textContent = cfg.title;
+    if (subEl) subEl.textContent = cfg.sub || '';
+
+    var btn = $('#bouquetBtn');
+    var wishBox = $('#bouquetWish');
+    if (!btn || !wishBox) return;
+
+    var cta = $('.bouquet__cta', btn);
+    if (cta && cfg.cta) cta.textContent = cfg.cta;
+
+    var opened = false;
+    btn.addEventListener('click', function () {
+      burstHearts(36, btn);                            // fx có sẵn 🌸 trong bộ glyph
+      if (opened) {
+        burstHearts(16, btn);                          // bấm lại vẫn có hoa rơi cho vui
+        return;
+      }
+      opened = true;
+
+      btn.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+
+      var frag = document.createDocumentFragment();
+
+      var flourish = document.createElement('p');
+      flourish.className = 'bouquet__flourish';
+      flourish.setAttribute('aria-hidden', 'true');
+      flourish.textContent = '❀ ✿ ❀';
+      frag.appendChild(flourish);
+
+      wishes.forEach(function (para) {
+        var p = document.createElement('p');
+        p.textContent = para;
+        frag.appendChild(p);
+      });
+
+      var sign = document.createElement('p');
+      sign.className = 'bouquet__sign';
+      sign.textContent = 'Yêu iem, ' + (CFG.myName || '');
+      frag.appendChild(sign);
+
+      wishBox.appendChild(frag);
+      wishBox.hidden = false;
+      void wishBox.offsetWidth;                        // ép chạy lại animation
+      wishBox.classList.add('is-in');
+
+      // thêm một đợt hoa rơi nữa lúc thư nở ra
+      window.setTimeout(function () { burstHearts(22, wishBox); }, reduceMotion ? 0 : 260);
+    });
+  }
+
   /* ---------- 7. Hộp quà + lá thư ---------- */
   function initGift() {
     var btn = $('#giftBtn');
@@ -605,6 +667,7 @@
     initTimeline();
     initGallery();
     initReasons();
+    initDay2010();
     initGift();
     initModals();
     initMusic();

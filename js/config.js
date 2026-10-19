@@ -51,6 +51,20 @@ window.GIFT_CONFIG = {
         'Vì em là người anh muốn kể đầu tiên khi có chuyện vui.'
     ],
 
+    /* --- Quà 20/10 (Ngày Phụ nữ Việt Nam) ---
+       Chạm vào bó hoa để hiện lời chúc. Mỗi dòng wish là một đoạn.
+       Xoá cả khối này (hoặc để wish rỗng) thì mục 20/10 tự ẩn đi. */
+    day2010: {
+        title: 'Chúc mừng 20/10',
+        sub: 'Một ngày của riêng iem — Ngày Phụ nữ Việt Nam 🌷',
+        cta: 'Chạm để nhận hoa 💐',
+        wish: [
+            'Gửi tới người con gái anh thương nhất: chúc iem ngày 20/10 thật nhiều niềm vui.',
+            'Cảm ơn em đã vừa dịu dàng vừa mạnh mẽ, đáng yêu theo cách của riêng mình.',
+            'Mong em luôn được yêu thương, được chiều, và luôn cười thật tươi như hôm nay nhé.'
+        ]
+    },
+
     /* --- Lá thư trong hộp quà (mỗi dòng là một đoạn) --- */
     letter: {
         title: 'Gửi em,',

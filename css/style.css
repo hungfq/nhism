@@ -460,6 +460,163 @@ a { color: var(--lilac-deep); }
   color: var(--muted);
 }
 
+/* ---------- 20/10 (bó hoa) — tone hồng tím đậm hơn ---------- */
+#day2010 {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 16% 0%, rgba(203, 170, 240, .55), transparent 60%),
+    radial-gradient(58% 50% at 88% 6%, rgba(249, 182, 211, .52), transparent 62%),
+    linear-gradient(170deg, #f5e9ff, #fdeef6);
+  border-block: 1px solid var(--line);
+}
+#day2010 .wrap { position: relative; z-index: 1; }
+
+/* Hoa trang trí bay nhẹ quanh mục */
+.day2010__deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.day2010__deco span {
+  position: absolute;
+  font-size: 1.8rem;
+  opacity: .55;
+  filter: drop-shadow(0 6px 10px rgba(150, 90, 190, .28));
+  animation: floatDeco 7s ease-in-out infinite;
+}
+.day2010__deco span:nth-child(1) { left: 5%;  top: 16%; font-size: 2.3rem; animation-delay: 0s; }
+.day2010__deco span:nth-child(2) { left: 89%; top: 24%; animation-delay: 1.2s; }
+.day2010__deco span:nth-child(3) { left: 10%; top: 70%; animation-delay: 2.1s; font-size: 2rem; }
+.day2010__deco span:nth-child(4) { left: 84%; top: 68%; animation-delay: .6s; }
+.day2010__deco span:nth-child(5) { left: 50%; top: 8%;  animation-delay: 1.7s; opacity: .4; }
+.day2010__deco span:nth-child(6) { left: 92%; top: 48%; animation-delay: 2.6s; opacity: .45; }
+@keyframes floatDeco {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-16px) rotate(6deg); }
+}
+
+.day2010__badge {
+  text-align: center;
+  margin: 0 0 12px;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .24em;
+  color: var(--pink-text);
+  text-transform: uppercase;
+}
+
+.bouquet { text-align: center; position: relative; }
+
+.bouquet__flower {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 24px 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* Vầng sáng hồng–tím phía sau bó hoa */
+.bouquet__halo {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(249, 182, 211, .70),
+    rgba(203, 170, 240, .50) 52%,
+    transparent 72%);
+  filter: blur(6px);
+  z-index: 0;
+  animation: haloPulse 3.2s ease-in-out infinite;
+}
+@keyframes haloPulse {
+  0%, 100% { transform: translateX(-50%) scale(1);    opacity: .8; }
+  50%      { transform: translateX(-50%) scale(1.14); opacity: 1; }
+}
+
+.bouquet__emoji {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(4.5rem, 18vw, 7.5rem);
+  line-height: 1;
+  filter: drop-shadow(0 14px 26px rgba(150, 80, 180, .42));
+  animation: sway 4s ease-in-out infinite;
+  transition: transform .5s cubic-bezier(.34, 1.4, .64, 1);
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+.bouquet__flower:hover .bouquet__emoji { transform: scale(1.08); }
+.bouquet__flower.is-open .bouquet__emoji { transform: scale(1.14); animation: none; }
+
+.bouquet__cta {
+  position: relative;
+  z-index: 1;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--lilac), var(--pink));
+  color: #4a2a63;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 20px rgba(180, 130, 220, .35);
+}
+.bouquet__flower.is-open .bouquet__cta { display: none; }
+
+/* Thiệp chúc — viền gradient hồng–tím */
+.bouquet__wish {
+  position: relative;
+  max-width: 580px;
+  margin: 30px auto 0;
+  padding: 34px 30px 30px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(170deg, #fdf8ff, #fdeef6) padding-box,
+    linear-gradient(125deg, var(--lilac-deep), var(--pink-deep)) border-box;
+  box-shadow: 0 20px 44px rgba(150, 90, 190, .26);
+  text-align: center;
+}
+.bouquet__wish[hidden] { display: none; }
+.bouquet__wish.is-in { animation: bloomIn .55s cubic-bezier(.34, 1.4, .64, 1); }
+@keyframes bloomIn {
+  from { opacity: 0; transform: translateY(16px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.bouquet__wish p {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 3vw, 1.3rem);
+  color: var(--text);
+}
+.bouquet__wish .bouquet__flourish {
+  margin: 0 0 16px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 1.1rem;
+  letter-spacing: .5em;
+  color: var(--pink-text);
+}
+.bouquet__wish .bouquet__sign {
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+  color: var(--pink-text);
+}
+
 /* ---------- Hộp quà ---------- */
 .giftbox {
   display: block;
