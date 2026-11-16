@@ -33,6 +33,7 @@
       <li><a href="#timeline">Kỷ niệm</a></li>
       <li><a href="#gallery">Ảnh</a></li>
       <li><a href="#reasons">Lý do</a></li>
+      <li><a href="#day2911">29/11</a></li>
       <li><a href="#day2010">20/10</a></li>
       <li><a href="#gift">Quà</a></li>
     </ul>
@@ -107,23 +108,46 @@
     </div>
   </section>
 
-  <!-- 20/10 -->
-  <section class="section" id="day2010">
-    <div class="day2010__deco" aria-hidden="true">
+  <!-- 29/11 — kỷ niệm ngày gặp nhau (nội dung ở config.day2911) -->
+  <section class="section occasion occasion--2911" id="day2911">
+    <div class="occasion__deco" aria-hidden="true">
+      <span>✨</span><span>💌</span><span>💜</span><span>✨</span><span>💗</span><span>💜</span>
+    </div>
+    <div class="wrap wrap--narrow">
+      <p class="occasion__badge reveal" aria-hidden="true"></p>
+      <h2 class="section__title reveal">Ngày mình gặp nhau</h2>
+      <p class="section__sub reveal"></p>
+      <p class="occasion__count reveal" hidden></p>
+
+      <div class="bouquet reveal">
+        <button class="bouquet__flower" type="button" id="day2911Btn" aria-expanded="false" aria-controls="day2911Wish">
+          <span class="bouquet__halo" aria-hidden="true"></span>
+          <span class="bouquet__emoji" aria-hidden="true">💌</span>
+          <span class="bouquet__cta">Chạm để mở thư</span>
+        </button>
+        <div class="bouquet__wish" id="day2911Wish" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20/10 (nội dung ở config.day2010) -->
+  <section class="section occasion" id="day2010">
+    <div class="occasion__deco" aria-hidden="true">
       <span>🌸</span><span>🌷</span><span>💜</span><span>🌷</span><span>🌸</span><span>💗</span>
     </div>
     <div class="wrap wrap--narrow">
-      <p class="day2010__badge reveal" aria-hidden="true">🌸 20 · 10 🌸</p>
-      <h2 class="section__title reveal" id="day2010Title">Chúc mừng 20/10</h2>
-      <p class="section__sub reveal" id="day2010Sub"></p>
+      <p class="occasion__badge reveal" aria-hidden="true"></p>
+      <h2 class="section__title reveal">Chúc mừng 20/10</h2>
+      <p class="section__sub reveal"></p>
+      <p class="occasion__count reveal" hidden></p>
 
       <div class="bouquet reveal">
-        <button class="bouquet__flower" type="button" id="bouquetBtn" aria-expanded="false" aria-controls="bouquetWish">
+        <button class="bouquet__flower" type="button" id="day2010Btn" aria-expanded="false" aria-controls="day2010Wish">
           <span class="bouquet__halo" aria-hidden="true"></span>
           <span class="bouquet__emoji" aria-hidden="true">💐</span>
           <span class="bouquet__cta">Chạm để nhận hoa</span>
         </button>
-        <div class="bouquet__wish" id="bouquetWish" aria-live="polite" hidden></div>
+        <div class="bouquet__wish" id="day2010Wish" aria-live="polite" hidden></div>
       </div>
     </div>
   </section>

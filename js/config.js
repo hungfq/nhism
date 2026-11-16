@@ -51,10 +51,31 @@ window.GIFT_CONFIG = {
         'Vì em là người anh muốn kể đầu tiên khi có chuyện vui.'
     ],
 
-    /* --- Quà 20/10 (Ngày Phụ nữ Việt Nam) ---
-       Chạm vào bó hoa để hiện lời chúc. Mỗi dòng wish là một đoạn.
-       Xoá cả khối này (hoặc để wish rỗng) thì mục 20/10 tự ẩn đi. */
+    /* --- Các dịp đặc biệt (20/10, 29/11, ...) ---
+       Chạm vào biểu tượng để hiện lời chúc. Mỗi dòng wish là một đoạn.
+       hidden: true  -> ẩn mục đó (giữ nguyên nội dung để dùng lại năm sau).
+       Xoá cả khối (hoặc để wish rỗng) thì mục cũng tự ẩn đi. */
+
+    /* Kỷ niệm ngày gặp nhau 29/11 — date là ngày gốc, dùng để đếm số năm/ngày còn lại */
+    day2911: {
+        hidden: false,
+        date: '2022-11-29',
+        badge: '💜 29 · 11 💜',
+        title: 'Ngày mình gặp nhau',
+        sub: '29/11 — ngày anh lần đầu gặp iem Nhím ✨',
+        emoji: '💌',
+        cta: 'Chạm để mở thư 💜',
+        wish: [
+            'Mấy năm trước, vào đúng ngày này, anh gặp một cô gái ngầu quó — và mọi thứ bắt đầu từ đó.',
+            'Cảm ơn iem vì đã xuất hiện, đã ở lại, và đã cùng anh đi qua từng ấy ngày.',
+            'Chúc mừng kỷ niệm ngày mình gặp nhau. Mong năm nào mình cũng cùng nhau nhớ lại ngày này nhé.'
+        ]
+    },
+
+    /* Ngày Phụ nữ Việt Nam 20/10 — đã qua, đang ẩn */
     day2010: {
+        hidden: true,
+        badge: '🌸 20 · 10 🌸',
         title: 'Chúc mừng 20/10',
         sub: 'Một ngày của riêng iem — Ngày Phụ nữ Việt Nam 🌷',
         cta: 'Chạm để nhận hoa 💐',

@@ -343,38 +343,68 @@
     return a;
   }
 
-  /* ---------- 6b. Quà 20/10 (bó hoa nở ra lời chúc) ---------- */
-  function initDay2010() {
-    var sec = $('#day2010');
+  /* ---------- 6b. Các dịp đặc biệt: 20/10, 29/11... (chạm để nở ra lời chúc) ---------- */
+
+  /** Dòng đếm cho ngày kỷ niệm hằng năm, tính theo ngày (giờ địa phương). */
+  function occasionCountText(origin) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = new Date(today.getFullYear(), origin.getMonth(), origin.getDate());
+    var years = target.getFullYear() - origin.getFullYear();
+    var days = Math.round((target - today) / 86400000);
+
+    if (years <= 0) return '';
+    if (days === 0) return 'Hôm nay là tròn ' + years + ' năm 🎉';
+    if (days > 0) return 'Còn ' + days + ' ngày nữa là tròn ' + years + ' năm 💜';
+    return 'Mình đã đi cùng nhau ' + years + ' năm kể từ ngày ấy 💜';
+  }
+
+  function initOccasion(id) {
+    var sec = document.getElementById(id);
     if (!sec) return;
 
-    var cfg = (raw.day2010 && typeof raw.day2010 === 'object') ? raw.day2010 : null;
+    var cfg = (raw[id] && typeof raw[id] === 'object') ? raw[id] : null;
     var wishes = (cfg && Array.isArray(cfg.wish)) ? cfg.wish.filter(Boolean) : [];
-    if (!wishes.length) { removeSection('day2010'); return; }
+    if (!cfg || cfg.hidden || !wishes.length) { removeSection(id); return; }
 
-    var titleEl = $('#day2010Title');
-    var subEl = $('#day2010Sub');
+    var badgeEl = $('.occasion__badge', sec);
+    var titleEl = $('.section__title', sec);
+    var subEl = $('.section__sub', sec);
+    var countEl = $('.occasion__count', sec);
+    if (badgeEl && cfg.badge) badgeEl.textContent = cfg.badge;
     if (titleEl && cfg.title) titleEl.textContent = cfg.title;
     if (subEl) subEl.textContent = cfg.sub || '';
 
-    var btn = $('#bouquetBtn');
-    var wishBox = $('#bouquetWish');
+    var origin = parseYMD(cfg.date);
+    if (countEl && origin) {
+      var countText = occasionCountText(origin);
+      countEl.textContent = countText;
+      countEl.hidden = !countText;
+    }
+
+    var btn = $('.bouquet__flower', sec);
+    var wishBox = $('.bouquet__wish', sec);
     if (!btn || !wishBox) return;
 
+    var emojiEl = $('.bouquet__emoji', btn);
+    if (emojiEl && cfg.emoji) emojiEl.textContent = cfg.emoji;
     var cta = $('.bouquet__cta', btn);
     if (cta && cfg.cta) cta.textContent = cfg.cta;
 
     var opened = false;
     btn.addEventListener('click', function () {
-      burstHearts(36, btn);                            // fx có sẵn 🌸 trong bộ glyph
       if (opened) {
-        burstHearts(16, btn);                          // bấm lại vẫn có hoa rơi cho vui
+        burstHearts(16, btn);                          // bấm lại vẫn có tim rơi cho vui
         return;
       }
       opened = true;
+      burstHearts(36, btn);
 
       btn.classList.add('is-open');
       btn.setAttribute('aria-expanded', 'true');
+
+      // bỏ hidden trước khi đổ nội dung để aria-live đọc được lời chúc
+      wishBox.hidden = false;
 
       var frag = document.createDocumentFragment();
 
@@ -396,12 +426,11 @@
       frag.appendChild(sign);
 
       wishBox.appendChild(frag);
-      wishBox.hidden = false;
       void wishBox.offsetWidth;                        // ép chạy lại animation
       wishBox.classList.add('is-in');
 
-      // thêm một đợt hoa rơi nữa lúc thư nở ra
-      window.setTimeout(function () { burstHearts(22, wishBox); }, reduceMotion ? 0 : 260);
+      // thêm một đợt tim rơi nữa lúc thư nở ra
+      window.setTimeout(function () { burstHearts(22, wishBox); }, 260);
     });
   }
 
@@ -667,7 +696,8 @@
     initTimeline();
     initGallery();
     initReasons();
-    initDay2010();
+    initOccasion('day2911');
+    initOccasion('day2010');
     initGift();
     initModals();
     initMusic();
