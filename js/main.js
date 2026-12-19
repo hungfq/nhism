@@ -359,6 +359,15 @@
     return 'Mình đã đi cùng nhau ' + years + ' năm kể từ ngày ấy 💜';
   }
 
+  /** Dòng đếm ngược tới một ngày cụ thể (vd Noel): untilText có {n}, todayText khi đã tới ngày. */
+  function untilCountText(target, cfg) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target - today) / 86400000);
+    if (days > 0) return (cfg.untilText || 'Còn {n} ngày nữa').replace('{n}', days);
+    return cfg.todayText || '';
+  }
+
   function initOccasion(id) {
     var sec = document.getElementById(id);
     if (!sec) return;
@@ -376,11 +385,14 @@
     if (subEl) subEl.textContent = cfg.sub || '';
 
     var origin = parseYMD(cfg.date);
-    if (countEl && origin) {
-      var countText = occasionCountText(origin);
+    var until = parseYMD(cfg.until);
+    var countText = until ? untilCountText(until, cfg) : (origin ? occasionCountText(origin) : '');
+    if (countEl) {
       countEl.textContent = countText;
       countEl.hidden = !countText;
     }
+
+    var glyphs = Array.isArray(cfg.glyphs) && cfg.glyphs.length ? cfg.glyphs : null;
 
     var btn = $('.bouquet__flower', sec);
     var wishBox = $('.bouquet__wish', sec);
@@ -394,11 +406,11 @@
     var opened = false;
     btn.addEventListener('click', function () {
       if (opened) {
-        burstHearts(16, btn);                          // bấm lại vẫn có tim rơi cho vui
+        burstHearts(16, btn, glyphs);                  // bấm lại vẫn có tim rơi cho vui
         return;
       }
       opened = true;
-      burstHearts(36, btn);
+      burstHearts(36, btn, glyphs);
 
       btn.classList.add('is-open');
       btn.setAttribute('aria-expanded', 'true');
@@ -411,7 +423,7 @@
       var flourish = document.createElement('p');
       flourish.className = 'bouquet__flourish';
       flourish.setAttribute('aria-hidden', 'true');
-      flourish.textContent = '❀ ✿ ❀';
+      flourish.textContent = cfg.flourish || '❀ ✿ ❀';
       frag.appendChild(flourish);
 
       wishes.forEach(function (para) {
@@ -430,7 +442,7 @@
       wishBox.classList.add('is-in');
 
       // thêm một đợt tim rơi nữa lúc thư nở ra
-      window.setTimeout(function () { burstHearts(22, wishBox); }, 260);
+      window.setTimeout(function () { burstHearts(22, wishBox, glyphs); }, 260);
     });
   }
 
@@ -605,7 +617,8 @@
     }
 
     return {
-      burst: function (n, originEl) {
+      burst: function (n, originEl, glyphs) {
+        var set = glyphs || GLYPHS;
         if (reduceMotion) return;
         var x = window.innerWidth / 2;
         var y = window.innerHeight / 2;
@@ -625,7 +638,7 @@
             vr: (Math.random() - 0.5) * 0.2,
             size: 16 + Math.random() * 18,
             life: 70 + Math.random() * 50,
-            glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+            glyph: set[Math.floor(Math.random() * set.length)]
           });
         }
         if (!running && parts.length) { running = true; window.requestAnimationFrame(frame); }
@@ -633,7 +646,7 @@
     };
   })();
 
-  function burstHearts(n, el) { fx.burst(n, el); }
+  function burstHearts(n, el, glyphs) { fx.burst(n, el, glyphs); }
 
   /* ---------- 10. Hiện dần khi cuộn ---------- */
   function initReveal() {
@@ -696,6 +709,7 @@
     initTimeline();
     initGallery();
     initReasons();
+    initOccasion('xmas');
     initOccasion('day2911');
     initOccasion('day2010');
     initGift();

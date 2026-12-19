@@ -51,14 +51,39 @@ window.GIFT_CONFIG = {
         'Vì em là người anh muốn kể đầu tiên khi có chuyện vui.'
     ],
 
-    /* --- Các dịp đặc biệt (20/10, 29/11, ...) ---
+    /* --- Các dịp đặc biệt (Noel, 20/10, 29/11, ...) ---
        Chạm vào biểu tượng để hiện lời chúc. Mỗi dòng wish là một đoạn.
        hidden: true  -> ẩn mục đó (giữ nguyên nội dung để dùng lại năm sau).
        Xoá cả khối (hoặc để wish rỗng) thì mục cũng tự ẩn đi. */
 
-    /* Kỷ niệm ngày gặp nhau 29/11 — date là ngày gốc, dùng để đếm số năm/ngày còn lại */
-    day2911: {
+    /* Giáng sinh — năm nay iem Nhím về quê, không ở cạnh anh.
+       until: ngày cần đếm ngược tới; untilText dùng {n} cho số ngày còn lại;
+       todayText hiện khi đã tới ngày (bỏ trống thì ẩn dòng đếm).
+       flourish: hoạ tiết đầu thiệp; glyphs: những thứ rơi ra khi chạm. */
+    xmas: {
         hidden: false,
+        until: '2026-12-24',
+        untilText: 'Còn {n} ngày nữa là Noel 🎄',
+        todayText: 'Giáng sinh an lành nha iem 🎄',
+        badge: '🎄 24 · 12 🎄',
+        title: 'Giáng sinh xa iem',
+        sub: 'Năm nay iem Nhím về quê rồi, Noel này anh đón một mình ❄️',
+        emoji: '🎄',
+        cta: 'Chạm để mở quà Noel 🎁',
+        flourish: '❄ ✦ ❄',
+        glyphs: ['❄️', '🎄', '⭐', '🎁', '💜'],
+        wish: [
+            'Noel năm nay iem Nhím về quê, phố vẫn sáng đèn mà bên cạnh anh lại trống mất một chỗ.',
+            'Anh không được nắm tay iem đi xem cây thông, không được cùng iem ăn gì đó nóng hổi giữa trời lạnh — nên anh gửi tạm trang này, thay anh ở cạnh iem.',
+            'Mong iem có một mùa Giáng sinh thật ấm ở nhà: ăn thật nhiều đồ mẹ nấu, ngủ thật ngon, và cười thật nhiều bên gia đình.',
+            'Xa một chút thôi mà nhớ thì nhiều lắm. Iem nhớ giữ ấm, rồi về với anh nha. Noel sau mình đón cùng nhau 🎄'
+        ]
+    },
+
+    /* Kỷ niệm ngày gặp nhau 29/11 — đã qua, đang ẩn.
+       date là ngày gốc, dùng để đếm số năm/ngày còn lại */
+    day2911: {
+        hidden: true,
         date: '2022-11-29',
         badge: '💜 29 · 11 💜',
         title: 'Ngày mình gặp nhau',

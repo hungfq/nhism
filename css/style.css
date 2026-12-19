@@ -529,6 +529,23 @@ a { color: var(--lilac-deep); }
     linear-gradient(170deg, #efe4ff, #fbeef8);
 }
 
+/* Giáng sinh — tím lạnh pha xanh băng, như một đêm đông */
+.occasion--xmas {
+  background:
+    radial-gradient(60% 55% at 14% 0%, rgba(176, 196, 245, .6), transparent 60%),
+    radial-gradient(55% 50% at 88% 8%, rgba(203, 170, 240, .55), transparent 62%),
+    linear-gradient(170deg, #eaeefe, #f6ecfd);
+}
+.occasion--xmas .occasion__deco span {
+  filter: drop-shadow(0 6px 10px rgba(110, 120, 200, .3));
+}
+.occasion--xmas .bouquet__halo {
+  background: radial-gradient(circle,
+    rgba(190, 210, 255, .75),
+    rgba(203, 170, 240, .5) 52%,
+    transparent 72%);
+}
+
 .bouquet { text-align: center; position: relative; }
 
 .bouquet__flower {

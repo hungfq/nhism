@@ -33,6 +33,7 @@
       <li><a href="#timeline">Kỷ niệm</a></li>
       <li><a href="#gallery">Ảnh</a></li>
       <li><a href="#reasons">Lý do</a></li>
+      <li><a href="#xmas">Noel</a></li>
       <li><a href="#day2911">29/11</a></li>
       <li><a href="#day2010">20/10</a></li>
       <li><a href="#gift">Quà</a></li>
@@ -104,6 +105,28 @@
         <p class="card__text" id="reasonText" aria-live="polite">Bấm nút bên dưới để rút một lý do…</p>
         <button class="btn btn--primary" type="button" id="reasonBtn">Rút một lý do <span aria-hidden="true">🎴</span></button>
         <p class="card__meta" id="reasonMeta"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giáng sinh (nội dung ở config.xmas) -->
+  <section class="section occasion occasion--xmas" id="xmas">
+    <div class="occasion__deco" aria-hidden="true">
+      <span>❄️</span><span>🎄</span><span>⭐</span><span>❄️</span><span>🎁</span><span>❄️</span>
+    </div>
+    <div class="wrap wrap--narrow">
+      <p class="occasion__badge reveal" aria-hidden="true"></p>
+      <h2 class="section__title reveal">Giáng sinh</h2>
+      <p class="section__sub reveal"></p>
+      <p class="occasion__count reveal" hidden></p>
+
+      <div class="bouquet reveal">
+        <button class="bouquet__flower" type="button" id="xmasBtn" aria-expanded="false" aria-controls="xmasWish">
+          <span class="bouquet__halo" aria-hidden="true"></span>
+          <span class="bouquet__emoji" aria-hidden="true">🎄</span>
+          <span class="bouquet__cta">Chạm để mở quà</span>
+        </button>
+        <div class="bouquet__wish" id="xmasWish" aria-live="polite" hidden></div>
       </div>
     </div>
   </section>
